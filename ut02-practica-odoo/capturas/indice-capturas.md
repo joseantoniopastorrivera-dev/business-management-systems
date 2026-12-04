@@ -1,7 +1,7 @@
 # Índice de capturas · Práctica 1
 
 | Nº | Archivo | Pie de figura en la memoria |
-|---|---|---|
+| --- | --- | --- |
 | 1 | `001-descarga-de-virtualbox-desde-la-web-oficial-1-de-2.png` | Descarga de VirtualBox desde la web oficial (1/2) |
 | 2 | `002-descarga-de-virtualbox-desde-la-web-oficial-2-de-2.png` | Descarga de VirtualBox desde la web oficial (2/2) |
 | 3 | `003-web-de-ubuntu-server-la-version-por-defecto-es-la-26-04-1-y-1-de-3.png` | Web de Ubuntu Server: la versión por defecto es la 26.04.1 y no es la que se pide (1/3) |
@@ -291,7 +291,7 @@
 | 291 | `291-c2-instalacion-de-nginx.png` | Instalación de Nginx 1.24 |
 | 292 | `292-c2-configuracion-del-proxy-inverso-y-nginx-t.png` | Configuración del proxy y nginx -t correcto |
 | 293 | `293-c2-nginx-recargado-ufw-80-y-odoo-por-el-puerto-80.png` | Nginx recargado, puerto 80 abierto y respuesta servida por nginx |
-| 294 | `294-c2-desde-windows-odoo-por-nginx-sin-puerto.png` | Desde Windows: Odoo por http://192.168.1.132/ sin :8069 |
+| 294 | `294-c2-desde-windows-odoo-por-nginx-sin-puerto.png` | Desde Windows: Odoo por <http://192.168.1.132/> sin :8069 |
 | 295 | `295-c3-nas-del-instituto-no-accesible-desde-casa.png` | El NAS del instituto (10.1.0.100) no es accesible desde casa |
 | 296 | `296-incidencia-virtualbox-pasa-de-vt-x-a-nem-el-20-de-noviembre.png` | Registros de VirtualBox: VT-x hasta el 18/11 y NEM desde el 20/11 |
 | 297 | `297-incidencia-avast-desinstalado-el-19-y-hipervisor-de-windows-activo.png` | Avast desinstalado el 19/11 a las 19:11 e hipervisor de Windows activo |
