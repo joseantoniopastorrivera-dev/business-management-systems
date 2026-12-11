@@ -1,0 +1,79 @@
+<odoo>
+    <data>
+      <!--convenio: model="modulo.clase". Este valor, debe coincidir con el 
+      atributo "_name" de la clase del modelo-->
+      <!--los datos de prueba de los coches asociados a un aparcamiento no se
+      meten aquí, sino que cada coche tendrá un aparcamiento asociado, , por lo 
+      que cuando se definan los registros con datos de prueba para cada coche, 
+      se le añadirá un aparcamiento asociado-->
+      <record id="aparcamiento1" model="garaje.aparcamiento">
+        <field name="name">Plaza Mayor</field>
+        <field name="plazas">8</field>
+      </record>
+      <record id="aparcamiento2" model="garaje.aparcamiento">
+        <field name="name">Calle Arriba</field>
+        <field name="plazas">10</field>
+      </record>
+
+      <record id="coche1" model="garaje.coche">
+        <field name="name">M1247UF</field>
+        <field name="modelo">Mercedes-Benz W201</field>
+        <!-- formato fecha: yyyy-mm-dd -->
+        <field name="construido">1996-06-10</field>
+        <field name="consumo">9.9</field>
+        <!--el valor del booleano se puede poner como: True, False, 1 o 0-->
+        <field name="averiado">True</field>
+        <field name="descripcion">Turismo del segmento D, fabricado por el fabricante 
+        alemán Mercedes-Benz entre los años 1982 y 1993.</field>
+        <!--la ref será el id del aparcamiento al cual lo queramos asociar-->
+        <field name="aparcamiento_id" ref="aparcamiento1"></field>
+      </record>
+      <record id="coche2" model="garaje.coche">
+        <field name="name">MA1876O</field>
+        <field name="modelo">Seat 600</field>
+        <field name="construido">1980-10-05</field>
+        <field name="consumo">7.5</field>
+        <field name="averiado">0</field>
+        <field name="descripcion"> Turismo del segmento A producido por el fabricante
+         español SEAT entre los años 1957 y 1973.</field>
+        <field name="aparcamiento_id" ref="aparcamiento1"></field>
+      </record>
+      <record id="coche3" model="garaje.coche">
+        <field name="name">GC3982AZ</field>
+        <field name="modelo">Peugeot 205</field>
+        <field name="construido">1992-04-10</field>
+        <field name="consumo">5.5</field>
+        <field name="averiado">False</field>
+        <field name="descripcion">Turismo del segmento B producido por el fabricante 
+        francés Peugeot entre los años 1983 y 1999.</field>
+        <field name="aparcamiento_id" ref="aparcamiento1"></field>
+      </record>
+      <record id="coche4" model="garaje.coche">
+        <field name="name">8897CDC</field>
+        <field name="modelo">Mazda RX8</field>
+        <field name="construido">2002-06-10</field>
+        <field name="consumo">11.4</field>
+        <field name="averiado">False</field>
+        <field name="descripcion">Turismo deportivo cupé producido por el fabricante 
+        japonés Mazda desde el verano de 2002 hasta junio de 2012.</field>
+        <field name="aparcamiento_id" ref="aparcamiento2"></field>
+      </record>
+
+      <!--los mantenimentos es una relación n-m-->
+      <record id="mantenimiento1" model="garaje.mantenimiento">
+        <!--le establezco un dato calculado. El objeto Python 'datetime' lo tenemos siempre disponible.-->
+        <field name="fecha" eval="datetime.now()"/>
+        <!--tipo={'l','Lavar'},{'r','Revisión'},{'m','Mecánica'},{'p','Pintura'}-->
+        <field name="tipo">l</field>
+        <field name="coste">23</field>
+        <!--la relación coche-mantenimiento es de tipo n..m, por lo que el ORM generará una tabla nueva con
+        los ids de los coches y los mantenimientos. Este mantenimiento "mantenimiento1" lo voy a relacionar
+        con los coches con id="coche1" e id="coche2", es decir, el Mercedes y el Seat 600. Con el atributo 
+        'eval' le indicamos al ORM que reemplace (6) todos los registros existentes por los nuevos que le 
+        estoy pasando, en este caso 'coche1' y 'coche2'. El contenido del atributo 'eval' viene explicado 
+        en la documentación oficial de Odoo 14: 
+        https://www.odoo.com/documentation/14.0/developer/reference/addons/orm.html#common-orm-methods-->
+        <field name="coche_ids" eval="[(6, 0, [ref('coche1'), ref('coche2')])]"/>
+      </record>
+    </data>
+</odoo>

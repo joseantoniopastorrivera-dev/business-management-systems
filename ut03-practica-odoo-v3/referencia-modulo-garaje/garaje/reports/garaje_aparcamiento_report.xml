@@ -1,0 +1,75 @@
+<odoo>
+    <!-- DEFINICIÓN DEL INFORME-->
+    <!--convenio id="modulo.clase_report"-->
+    <record id="garaje.aparcamiento_report" model="ir.actions.report">
+        <field name="name">Informe de aparcamiento</field>
+        <field name="model">garaje.aparcamiento</field>
+        <!--tenemos dos tipos de informes: html o pdf. Le indico pdf-->
+        <!-- <field name="report_type">qweb-pdf</field> -->
+        <!--tenemos dos tipos de informes: html o pdf. Le indico html-->
+        <field name="report_type">qweb-html</field>
+        <!--informe tipo vista-->
+        <field name="report_name">garaje.aparcamiento_report_view</field>
+        <field name="report_file">garaje.aparcamiento_report</field>
+        <field name="binding_model_id" ref="model_garaje_aparcamiento"/>
+        <field name="binding_type">report</field>                
+    </record>
+
+    <!-- DEFINICIÓN DE LA PLANTILLA DEL INFORME-->
+    <!--el id del template es el valor del field name="report_name", sin poner el
+    nombre del módulo-->
+    <template id="aparcamiento_report_view">
+        <!--t-foreach se recorre todos los aparcamientos. A la variable iteradora
+        la llamaremos 'aparcamiento' para hacerlo más legible-->
+        <t t-foreach="docs" t-as="aparcamiento">
+            <!--contenedor html para darle formato-->
+            <t t-call="web.html_container"> 
+                <!--cargará la cabecera con los datos de la empresa-->
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            <span t-field="aparcamiento.name"/>
+                        </h2>
+                        <p>Número de plazas: <span t-field="aparcamiento.plazas"/></p>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Modelo</th>
+                                    <th>Fecha</th>
+                                    <th>Años</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="aparcamiento.coche_ids" t-as="coche">
+                                    <td>
+                                        <span t-field="coche.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="coche.modelo"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="coche.construido"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="coche.annos"/>
+                                    </td>
+                                    <!--Como no queremos que este valor se muestre como True
+                                    cuando esté averiado, sino que queremos algo más legible
+                                    para el usuario, usamos una estructura condicional-->
+                                    <td>
+                                        <t t-if="coche.averiado">
+                                            <span>Averiado</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>      
+
