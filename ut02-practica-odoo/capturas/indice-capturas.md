@@ -241,7 +241,12 @@
 | 237 | `237-registro-del-servidor-odoo-ubuntu-odoo-2-de-2.png` | Registro del servidor «Odoo Ubuntu - odoo» (2/2) |
 | 238 | `238-los-dos-servidores-registrados-en-pgadmin.png` | Los dos servidores registrados en pgAdmin |
 | 239 | `239-servidor-con-el-usuario-odoo-conectado.png` | Servidor con el usuario odoo conectado |
-| | **Ampliación (capítulo 11)** | |
+| 240 | `240-eliminacion-de-odoo17-solo-quedan-los-roles-odoo-y-postgres.png` | Eliminación de odoo17: solo quedan los roles odoo y postgres |
+| 241 | `241-systemctl-status-odoo-active-running.png` | systemctl status odoo: active (running) |
+| 242 | `242-edge-intenta-conectar-por-https-err-ssl-protocol-error.png` | Edge intenta conectar por HTTPS: ERR_SSL_PROTOCOL_ERROR |
+| 243 | `243-intento-de-inicio-de-sesion-con-test.png` | Intento de inicio de sesión con «test» |
+| 244 | `244-usuarios-de-odoo-en-la-tabla-res-users-el-login-es-admin.png` | Usuarios de Odoo en la tabla res_users: el login es admin |
+| 245 | `245-odoo-abierto-desde-la-maquina-windows-con-el-usuario-admin.png` | Odoo abierto desde la máquina Windows con el usuario admin |
 | | **Ampliación (capítulo 11)** | |
 | 246 | `246-a7-estado-inicial-odoo-disabled-y-arrancado-a-mano.png` | Estado inicial: odoo.service disabled y arrancado a mano |
 | 247 | `247-a7-systemctl-enable-odoo-crea-el-enlace.png` | systemctl enable crea el enlace en multi-user.target.wants |
