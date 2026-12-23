@@ -17,16 +17,47 @@
 
 ---
 
+## Getting started
+
+The repo holds reports, screenshots and Odoo source, not one runnable app. Clone it and open the folder of the practical you want:
+
+```bash
+git clone https://github.com/joseantoniopastorrivera-dev/business-management-systems.git
+cd business-management-systems
+```
+
+| Want to | Run or open |
+| --- | --- |
+| Start Odoo 17 and PostgreSQL 16 in Docker (practical 2) | `docker compose up -d` in `ut02-practica-odoo-v2/docker/` (Odoo on port 8070) |
+| Install the driving-school module (practical 3) | Copy `ut03-practica-odoo-v3/codigo-autoescuela/autoescuela/` into the Odoo 17 addons path, restart Odoo and install it from Apps |
+| Read a practical | Open its report (`.pdf`, `.docx` or `.odt`) in the practical's folder |
+
+---
+
 ## Contents
 
 | Folder | Contents |
 | --- | --- |
 | `ut01-ut02-teoria-y-casos-practicos/` | Notes for UT1 and UT2 (introduction to management systems, business fundamentals, ERP and CRM), the summary for the first exam, task 1 on the ERP, CRM and other systems at Contesta, Mutua Madrileña (`tarea-1-sistemas-erp-crm-contesta.docx`, a pair submission) and the extended individual version with workflows and horizontal and vertical integration (`tarea-1-sistemas-contesta-version-individual.pdf`) |
-| `ut02-practica-odoo/` | Assessed practical 1: installing Odoo 17 on Ubuntu Server 24 LTS, with screenshots and report |
-| `ut02-practica-odoo-v2/` | Assessed practical 2: installing and configuring Odoo 17 modules for "Moe's Tavern" (Invoicing, Employees, Purchase, Sales, Point of Sale and backup), with 179 screenshots, the tavern logo and the report in .docx, .odt and .pdf |
+| `ut02-practica-odoo/` | Assessed practical 1: installing Odoo 17 on Ubuntu Server 24 LTS, with the brief, 301 screenshots, the class validation guide (`GUIA-VALIDACION.md`) and the original and extended reports in .docx, .odt and .pdf |
+| `ut02-practica-odoo-v2/` | Assessed practical 2: installing and configuring Odoo 17 modules for "Moe's Tavern" (Invoicing, Employees, Purchase, Sales, Point of Sale and backup), with the brief, 488 screenshots, printed documents, product images, the tavern logo and the original and extended reports in .docx, .odt and .pdf |
 | `ut02-practica-odoo-v4/` | Voluntary integrating practical: a full supply chain in Odoo 17 for the Springfield craft brewery, Moe's supplier |
 | `ut02-practica-odoo-v5/` | Voluntary continuation of v4 with the fixes from its audit, themed on the 2026 Christmas campaign |
-| `ut03-practica-odoo-v3/` | Assessed practical 3: development environment and first Odoo module, for the Complutum driving school (`codigo-autoescuela/`, SQL queries, import data, PDF reports and the report in .docx and .odt) |
+| `ut03-practica-odoo-v3/` | Assessed practical 3: development environment and first Odoo module, for the Complutum driving school (see below) |
+
+<details>
+<summary><b>Practical 3: the driving-school module</b></summary>
+
+The `autoescuela` module manages driving schools, instructors, students and driving tests, with security groups, PDF reports and SQL constraints. The folder holds:
+
+- `codigo-autoescuela/`: the module source.
+- `referencia-modulo-garaje/`: the `garaje` sample module shared in class, kept as a reference.
+- `aportacion-tawnyswine/`: a copy of the module README, identical to the one in `codigo-autoescuela/`.
+- `consultas-sql/`, `datos-importacion/` and `informes-pdf/`: the UNIQUE constraint queries, the student import spreadsheet and a sample PDF report.
+- 146 screenshots in `capturas/` and the report in .docx, .odt and .pdf.
+- Course material: the brief, the RA5 rubric, the UT03 theory notes and Annex I, a Python 3 summary.
+
+</details>
 
 <details>
 <summary><b>Practical 2, extended version</b></summary>
@@ -48,7 +79,7 @@ Built in the `cerveceria` database:
 - Accounting with automatic inventory valuation under the Spanish chart of accounts (PGC).
 - HR: contracts, holidays, absences, attendance and recruitment.
 
-It includes 526 screenshots in `capturas/`, the automation tools in `herramientas-memoria/`, and two reports in .docx, .odt and .pdf: the full report (280 pages) and the summary (92 pages).
+It includes 522 screenshots in `capturas/`, the automation tools in `herramientas-memoria/`, and two reports in .docx, .odt and .pdf: the full report (249 pages) and the summary (84 pages).
 
 </details>
 
@@ -78,6 +109,8 @@ It contains 159 screenshots with captions in `capturas.json`, the Playwright ste
 | ERP | Odoo 17 (Community) |
 | Platform | Ubuntu Server 24 LTS, Docker |
 | Development | Python, PostgreSQL |
+| Report tooling | Python, Playwright, PowerShell |
+| Quality | markdownlint in GitHub Actions on every pull request and push to `main` |
 
 ---
 
@@ -85,4 +118,4 @@ It contains 159 screenshots with captions in `capturas.json`, the Playwright ste
 
 | | Name | GitHub | Role |
 | --- | --- | --- | --- |
-| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Student |
+| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Creator |
