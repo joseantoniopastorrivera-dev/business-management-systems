@@ -12,7 +12,7 @@ Las preguntas de la sección 2 son las que la profesora ha hecho a los compañer
    ```bash
    hostname -I                 # apunta la IP: cambia en cada red (casa 192.168.1.132, clase 10.45.178.x)
    sudo netplan apply          # solo si no sale IP o sale 169.254.x.x
-   sudo systemctl start odoo   # el servicio está «disabled»: no arranca solo al encender
+   sudo systemctl start odoo   # solo si no está en marcha: desde la ampliación arranca solo al encender
    sudo systemctl status odoo  # active (running) · salir con q
    ```
 
